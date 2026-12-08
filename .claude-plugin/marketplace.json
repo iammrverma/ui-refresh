@@ -1,0 +1,14 @@
+{
+  "name": "ui-refresh",
+  "owner": {
+    "name": "iammrverma"
+  },
+  "plugins": [
+    {
+      "name": "ui-refresh",
+      "source": "./",
+      "description": "Restyle an existing app's UI: preview your own screens in four styles, pick one, then apply it from tokens outwards.",
+      "version": "1.0.0"
+    }
+  ]
+}

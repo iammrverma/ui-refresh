@@ -1,0 +1,86 @@
+# ui-refresh
+
+A Claude Code plugin that restyles an existing app's UI.
+
+It reads your codebase, rebuilds two or three of **your own screens** in a
+local preview page, and shows them side by side in four styles:
+
+- **Chunky tactile**: solid edges, a hard lip under buttons and cards that sinks when you press.
+- **Soft calm**: rounded, airy, soft shadows, pill buttons.
+- **Flat sharp**: hairlines, small radii, dense, no shadows.
+- **Editorial**: serif headings, big type, whitespace, hairline rules.
+
+Each style comes with several palettes (including your current brand colours),
+light and dark mode, phone and desktop width, roundness and density controls,
+and a contrast check on every palette. You pick by looking, then the skill
+applies the pick: tokens and shared components first, screenshots for your
+approval, then every screen, then a full check.
+
+Works with Tailwind (v3 and v4), shadcn/ui, plain CSS and CSS modules,
+styled-components / Emotion, MUI / Chakra / Mantine themes, React Native
+(including Expo) and Flutter.
+
+## Install
+
+From the [iammrverma marketplace](https://github.com/iammrverma/skills), which lists all my plugins:
+
+```
+/plugin marketplace add iammrverma/skills
+/plugin install ui-refresh@iammrverma
+```
+
+Or straight from this repo:
+
+```
+/plugin marketplace add iammrverma/ui-refresh
+/plugin install ui-refresh@ui-refresh
+```
+
+To try it from a local clone:
+
+```
+/plugin marketplace add /path/to/ui-refresh
+/plugin install ui-refresh@ui-refresh
+```
+
+## Use
+
+In the repo you want to restyle:
+
+```
+/ui-refresh
+```
+
+or just ask: "refresh the UI of this app", "make it feel chunky and tactile",
+"show me some style options for this dashboard".
+
+## What it will and won't do
+
+- The preview page is written to a temporary folder, never into your repo.
+- Nothing in the repo changes until you have picked a style and approved the
+  foundation screenshots.
+- Work happens on a local branch `ui-refresh/<style>`. It commits there and
+  never pushes, merges or publishes.
+- Labels, headings, `aria-*`, roles and test IDs stay as they are; dense tables
+  keep their row height; contrast, focus, reduced motion and print are checked.
+- No new dependencies unless you agree to one.
+
+## Layout
+
+```
+.claude-plugin/        plugin and marketplace manifests
+skills/ui-refresh/
+  SKILL.md             the workflow
+  references/          recon, guardrails, rollout, per-stack recipes, one file per style
+  assets/preview.html  the side-by-side preview page (self-contained, no network)
+```
+
+## Adding a style
+
+1. Add `references/styles/<id>.md` with its variables, colour roles and pieces.
+2. In `assets/preview.html`, add `{ id, name }` to `STYLES` and a
+   `[data-style="<id>"]` block of CSS that styles the `r-*` classes.
+
+## License
+
+MIT
