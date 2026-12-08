@@ -71,15 +71,15 @@ or just ask: "refresh the UI of this app", "make it feel chunky and tactile",
 .claude-plugin/        plugin and marketplace manifests
 skills/ui-refresh/
   SKILL.md             the workflow
-  references/          recon, guardrails, rollout, per-stack recipes, one file per style
-  assets/preview.html  the side-by-side preview page (self-contained, no network)
+  references/          recon, guardrails, rollout, per-stack recipes, one file per style,
+                       and preview.md: the spec Claude builds the side-by-side preview from
 ```
 
 ## Adding a style
 
 1. Add `references/styles/<id>.md` with its variables, colour roles and pieces.
-2. In `assets/preview.html`, add `{ id, name }` to `STYLES` and a
-   `[data-style="<id>"]` block of CSS that styles the `r-*` classes.
+2. In `references/preview.md`, add a row to the per-style rules table saying
+   how the style treats the `r-*` classes in the preview.
 
 ## License
 

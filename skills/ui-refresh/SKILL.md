@@ -44,34 +44,28 @@ does not edit by hand, say so and stop.
 
 ## Stage 2: build the preview
 
-1. Copy `assets/preview.html` to a temporary folder outside the repo, for
+1. Read `references/preview.md`. Build the page it describes as one
+   self-contained HTML file in a temporary folder outside the repo, for
    example the session scratchpad or `$TMPDIR/ui-refresh-preview/`. Never write
    the preview into the repo: it contains the user's screens and copy.
-2. Replace the sample screens between the two marker comments
-   (`SCREENS-START` … `SCREENS-END`) with the 2–3 chosen screens. Edit only
-   between the markers and in the `PALETTES` / `CURRENT_STYLE` script values;
-   the rest of the file is the styles and must stay intact. Rebuild each from the real code: the same layout, the same
+2. Rebuild the 2–3 chosen screens from the real code: the same layout, the same
    labels, headings and button text, realistic data shaped like the app's data
    (no real names, emails or IDs from fixtures or databases). Use only the
-   `r-*` classes listed in the comment at the top of the template, so every
-   style applies to them without extra CSS. Where a piece can't be expressed
-   (a custom chart, a bespoke widget), approximate it and list the
-   approximations for the user.
-3. Fill the `current` palette in the `PALETTES` object with the app's existing
-   colours, light and dark (key meanings are documented above it). Keep the
-   other palettes unless the user asked for something specific; remove a
-   preset whose primary or accents are within a shade of `current` (they
-   would look the same as swatches).
-4. If the app already looks like one of the four styles, set `CURRENT_STYLE`
-   to that style's id, so its frame reads "your app today". Then tell the user
+   `r-*` classes listed in preview.md, so every style applies to them without
+   extra CSS. Where a piece can't be expressed (a custom chart, a bespoke
+   widget), approximate it and list the approximations for the user.
+3. Fill the `current` palette with the app's existing colours, light and dark
+   (preview.md lists the keys). Keep the preset palettes unless the user asked
+   for something specific; remove a preset whose primary or accents are within
+   a shade of `current` (they would look the same as swatches).
+4. If the app already looks like one of the four styles, mark that style as
+   the current one, so its frame reads "your app today". Then tell the user
    the options are a change from that, and offer variations of the current
    style (palette, roundness, density) alongside the other three.
 5. Open the page in a browser (the built-in browser pane, or Chrome). This is
-   required, not optional: check that the toolbar and the frames render, that
-   there are no console errors, and that each screen looks right in each
-   style, light and dark. A page of unstyled text means the file structure
-   was damaged; start again from a fresh copy of the template. Take one
-   screenshot of the compare view.
+   required, not optional: run the checks at the end of preview.md, and check
+   that each screen looks right in each style, light and dark. Fix anything
+   broken before the user sees it. Take one screenshot of the compare view.
 6. Tell the user what they are looking at in three lines: compare view shows
    all four styles at once; the palette and light/dark controls apply to all;
    "Copy pick" copies their choice. Ask them to pick a style and a palette, and
@@ -120,7 +114,7 @@ light and dark, a list of what changed, and anything you could not verify.
 | Tokens and press effect per stack | `references/stacks.md` |
 | What must not change, contrast, motion, print | `references/guardrails.md` |
 | Splitting the work, final check | `references/rollout.md` |
-| Preview page | `assets/preview.html` |
+| Building the preview page | `references/preview.md` |
 
 ## Common mistakes
 
