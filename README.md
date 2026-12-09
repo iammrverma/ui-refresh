@@ -16,6 +16,28 @@ and a contrast check on every palette. You pick by looking, then the skill
 applies the pick: tokens and shared components first, screenshots for your
 approval, then every screen, then a full check.
 
+![The preview page comparing one app's dashboard in all four styles](docs/screenshots/compare-styles-light.png)
+
+▶ **[Watch the 35-second demo](docs/ui-refresh-demo.mp4)**: `/ui-refresh` reads the
+repo, builds the preview, you pick a style, and it rolls out on a local branch.
+
+| Chunky tactile | Soft calm |
+|---|---|
+| ![Chunky tactile, Ember palette](docs/screenshots/style-chunky.png) | ![Soft calm, Ocean palette](docs/screenshots/style-soft.png) |
+| **Flat sharp** | **Editorial** |
+| ![Flat sharp, Graphite palette, dark](docs/screenshots/style-flat.png) | ![Editorial, Forest palette](docs/screenshots/style-editorial.png) |
+
+<details>
+<summary>More screenshots: dark mode, palettes, picking</summary>
+
+![All four styles in dark mode](docs/screenshots/compare-styles-dark.png)
+![Chunky tactile in each palette](docs/screenshots/palettes-chunky.png)
+![A style and palette picked, ready to copy back to Claude](docs/screenshots/picked.png)
+
+</details>
+
+The screens shown belong to a made-up invoicing app used for the demo.
+
 Works with Tailwind (v3 and v4), shadcn/ui, plain CSS and CSS modules,
 styled-components / Emotion, MUI / Chakra / Mantine themes, React Native
 (including Expo) and Flutter.
@@ -73,6 +95,7 @@ skills/ui-refresh/
   SKILL.md             the workflow
   references/          recon, guardrails, rollout, per-stack recipes, one file per style,
                        and preview.md: the spec Claude builds the side-by-side preview from
+docs/                  README screenshots and the demo video
 ```
 
 ## Adding a style
