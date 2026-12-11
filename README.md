@@ -16,25 +16,25 @@ and a contrast check on every palette. You pick by looking, then the skill
 applies the pick: tokens and shared components first, screenshots for your
 approval, then every screen, then a full check.
 
-![The preview page comparing one app's dashboard in all four styles](docs/screenshots/compare-styles-light.png)
+![The preview page comparing one app's dashboard in all four styles](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/compare-styles-light.png)
 
-![35-second demo: /ui-refresh reads the repo, builds the preview, a style is picked, and it rolls out on a local branch](docs/ui-refresh-demo.webp)
+![35-second demo: /ui-refresh reads the repo, builds the preview, a style is picked, and it rolls out on a local branch](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/ui-refresh-demo.webp)
 
 The demo above: `/ui-refresh` reads the repo, builds the preview, you pick a
 style, and it rolls out on a local branch.
 
 | Chunky tactile | Soft calm |
 |---|---|
-| ![Chunky tactile, Ember palette](docs/screenshots/style-chunky.png) | ![Soft calm, Ocean palette](docs/screenshots/style-soft.png) |
+| ![Chunky tactile, Ember palette](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/style-chunky.png) | ![Soft calm, Ocean palette](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/style-soft.png) |
 | **Flat sharp** | **Editorial** |
-| ![Flat sharp, Graphite palette, dark](docs/screenshots/style-flat.png) | ![Editorial, Forest palette](docs/screenshots/style-editorial.png) |
+| ![Flat sharp, Graphite palette, dark](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/style-flat.png) | ![Editorial, Forest palette](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/style-editorial.png) |
 
 <details>
 <summary>More screenshots: dark mode, palettes, picking</summary>
 
-![All four styles in dark mode](docs/screenshots/compare-styles-dark.png)
-![Chunky tactile in each palette](docs/screenshots/palettes-chunky.png)
-![A style and palette picked, ready to copy back to Claude](docs/screenshots/picked.png)
+![All four styles in dark mode](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/compare-styles-dark.png)
+![Chunky tactile in each palette](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/palettes-chunky.png)
+![A style and palette picked, ready to copy back to Claude](https://raw.githubusercontent.com/iammrverma/ui-refresh/media/screenshots/picked.png)
 
 </details>
 
@@ -97,8 +97,10 @@ skills/ui-refresh/
   SKILL.md             the workflow
   references/          recon, guardrails, rollout, per-stack recipes, one file per style,
                        and preview.md: the spec Claude builds the side-by-side preview from
-docs/                  README screenshots and the demo animation
 ```
+
+The README's screenshots and demo animation live on the `media` branch, so
+the plugin itself ships only what it needs.
 
 ## Adding a style
 
