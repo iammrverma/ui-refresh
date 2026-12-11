@@ -3,6 +3,7 @@
   "owner": {
     "name": "iammrverma"
   },
+  "description": "iammrverma's ui-refresh plugin: restyle an existing app's UI by previewing your own screens in four styles.",
   "plugins": [
     {
       "name": "ui-refresh",

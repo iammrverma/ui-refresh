@@ -18,8 +18,10 @@ approval, then every screen, then a full check.
 
 ![The preview page comparing one app's dashboard in all four styles](docs/screenshots/compare-styles-light.png)
 
-▶ **[Watch the 35-second demo](docs/ui-refresh-demo.mp4)**: `/ui-refresh` reads the
-repo, builds the preview, you pick a style, and it rolls out on a local branch.
+![35-second demo: /ui-refresh reads the repo, builds the preview, a style is picked, and it rolls out on a local branch](docs/ui-refresh-demo.webp)
+
+The demo above: `/ui-refresh` reads the repo, builds the preview, you pick a
+style, and it rolls out on a local branch.
 
 | Chunky tactile | Soft calm |
 |---|---|
@@ -95,7 +97,7 @@ skills/ui-refresh/
   SKILL.md             the workflow
   references/          recon, guardrails, rollout, per-stack recipes, one file per style,
                        and preview.md: the spec Claude builds the side-by-side preview from
-docs/                  README screenshots and the demo video
+docs/                  README screenshots and the demo animation
 ```
 
 ## Adding a style
