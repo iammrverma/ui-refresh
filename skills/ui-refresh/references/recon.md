@@ -73,8 +73,8 @@ Then find:
 Choose 2–3 that between them use most shared pieces:
 
 - a **form** (inputs, selects, toggles, primary and secondary buttons): prefer
-  the richest real form (a create or settings screen) over sign-in when
-  sign-in has only two fields,
+  the richest real form (a create or edit screen) over a two-field entry
+  form,
 - a **list or table** (rows, badges, filters, empty state),
 - a **home or dashboard** (cards, stats, navigation).
 
@@ -100,13 +100,13 @@ From `package.json` scripts and CI config: `test`, `typecheck`, `lint`,
 "none" for any the app doesn't have), and record the result. Build and
 end-to-end specs belong to the final check; run them now too only if they
 take under about two minutes. Never run, at recon or later, a check that
-resets or writes to a database, starts external services or needs a
-login, unless the user says to; list it as skipped and why. Output that
+resets or writes to a database, starts external services or needs an
+account, unless the user says to; list it as skipped and why. Output that
 git ignores (`dist/`, caches) does not count as changing the repo. Note
 tests that query by text, role, class name or test ID: they constrain what the
 restyle may change.
 
-Also note project instructions (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`)
+Also note the project's own instructions for assistants and contributors
 that affect UI work, such as "read the framework docs first" or "no new
 dependencies".
 
@@ -122,5 +122,5 @@ Shared tokens: web and mobile mirror the same palette (ask whether to restyle bo
 Brand: primary #1A5FD0, logo web/src/assets/logo.svg
 Preview screens: New customer (richest form), Orders (table + filters), Home (dashboard): the three screens staff use daily
 Checks: web test ✓ typecheck ✓ build ✓ · mobile typecheck ✓ lint ✗ (fails before we start: …)
-Constraints: tests query by role/label; CLAUDE.md says no new dependencies
+Constraints: tests query by role/label; project instructions say no new dependencies
 ```

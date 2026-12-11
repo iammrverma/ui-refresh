@@ -56,4 +56,4 @@ Avoid when the user wants calm, luxury or very high density everywhere.
 @media print { .chunky { box-shadow: none; } }
 ```
 
-React Native: see the pressable recipe in `stacks.md`.
+React Native: see the pressable recipe in the stacks reference.

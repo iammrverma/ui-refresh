@@ -46,7 +46,7 @@ status colour.
 ## Motion
 
 - Press, hover and enter effects respect `prefers-reduced-motion` (web) and
-  the OS reduce-motion setting (mobile): no movement, colour change only.
+  the OS reduce-motion option (mobile): no movement, colour change only.
 - Durations: press ≤ 100ms, release ≤ 150ms, entrances ≤ 250ms.
 - Disabled pieces don't move and sit flat.
 

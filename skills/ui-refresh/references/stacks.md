@@ -63,15 +63,10 @@ override's `&:active`. Don't fork the library's components.
 ## styled-components / Emotion
 
 Extend the theme object (light and dark), then update the shared styled pieces.
-Use the theme in `css` helpers for the lip and press:
-
-```ts
-const press = css`
-  box-shadow: 0 ${({ theme }) => theme.lip}px 0 ${({ theme }) => theme.colors.lip};
-  &:active { transform: translateY(${({ theme }) => theme.lip}px); box-shadow: none; }
-  @media (prefers-reduced-motion: reduce) { &:active { transform: none; } }
-`;
-```
+Build the lip and press in a shared `css` helper that reads the theme: a hard
+box shadow `0 <lip depth>px 0 <lip colour>` with no blur; on `:active`, move
+down by the lip depth and drop the shadow; under
+`prefers-reduced-motion: reduce`, keep the colour change and drop the move.
 
 ## React Native (StyleSheet, Expo)
 
@@ -86,7 +81,7 @@ export const lipShadow = (color: string, depth = Lip) =>
     ios: { shadowColor: color, shadowOffset: { width: 0, height: depth }, shadowOpacity: 1, shadowRadius: 0 },
     // Android elevation always blurs; draw the lip as a bottom border instead.
     android: { borderBottomWidth: BorderWidth + depth, borderBottomColor: color },
-    default: { boxShadow: `0 ${depth}px 0 ${color}` },
+    default: { boxShadow: '0 ' + depth + 'px 0 ' + color },
   });
 ```
 

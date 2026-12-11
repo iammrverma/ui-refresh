@@ -4,7 +4,7 @@
 
 After the foundation is approved, group the remaining screens so that **no
 two groups touch the same file**. Group by area of the app (entry and frame,
-account, lists, settings…), and give shared non-`ui/` components to exactly one
+account, lists, preferences…), and give shared non-`ui/` components to exactly one
 group. Write the groups down with their file lists before starting.
 
 Each group's worker:
@@ -17,8 +17,8 @@ Each group's worker:
 4. Runs the tests that cover its files and the typecheck.
 5. Does not commit; the main session reviews and commits each group.
 
-With a subagent tool, run groups in parallel and pass each worker: the style
-file, `guardrails.md`, the foundation's token and component names, and its
+If the tooling can run workers in parallel, run the groups at once and pass
+each worker: the style file, the guardrails reference, the foundation's token and component names, and its
 own file list. Without one, do the groups one after another.
 
 ## Whole-branch check

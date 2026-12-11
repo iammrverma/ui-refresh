@@ -2,7 +2,7 @@
 
 Build one self-contained HTML file: inline CSS and JS, no network, no
 dependencies. Write it to a temporary folder outside the repo (the session
-scratchpad, or `ui-refresh-preview/index.html` in the system temp folder),
+scratchpad, or a `ui-refresh-preview` folder in the system temp folder),
 never into the repo.
 
 Its job is to show the app's own 2–3 screens in each of the four styles side
@@ -65,10 +65,10 @@ ink, system font 14px). It never takes the palette's colours.
 ## State
 
 Keep `{ view, style, palette, theme, screen, width, rk, dk, pick }` in
-`localStorage` under a key that includes `location.pathname`. Wrap storage in
+`localStorage` under a key that includes the page's path. Wrap storage in
 try/catch: it is unavailable in some previews, and the page must still work.
-Re-render everything on each change. After each render set
-`window.__uiRefreshPick` to `null` or to
+Re-render everything on each change. After each render set the global
+`__uiRefreshPick` on the window to `null` or to
 `{ style, styleName, palette, paletteName, roundness, density, colors: { light, dark } }`,
 where `colors` holds the fully resolved palette for each mode.
 
@@ -87,8 +87,8 @@ alignment, gaps), never for colour or type. If a piece can't be expressed
 | Text | `r-h1`, `r-h2`, `r-h3`, `r-text`, `r-muted`, `r-caption`, `r-kicker`, `r-link`, `r-num`, `r-mono`, `r-strong`, `r-sr-only` |
 | Buttons | `r-btn` + `r-btn--primary` / `--secondary` / `--ghost` / `--danger`; sizes `--sm` / `--lg`; `--block`; the `disabled` attribute |
 | Surfaces | `r-card`, `r-card--press` (tappable), `r-hero` (a band in primary; as the first child of a card it becomes the card's top band), `r-panel` + `r-panel-title`, `r-notice` + `--info` / `--success` / `--warning` / `--danger` |
-| Forms | `r-field` > `r-label` + (`r-input` / `r-select` / `textarea.r-input`) + `r-hint` (`r-hint--danger`); `r-input--sm`; `r-input-group` (input with a leading `r-icon` and/or trailing `r-btn`); `r-check`; `r-switch` (checkbox with `role="switch"`) |
-| Choice | `r-tabs` > `r-tab` with `aria-selected`; `r-chips` > `button.r-chip` with `aria-pressed` |
+| Forms | `r-field` > `r-label` + (`r-input` / `r-select` / a textarea with `r-input`) + `r-hint` (`r-hint--danger`); `r-input--sm`; `r-input-group` (input with a leading `r-icon` and/or trailing `r-btn`); `r-check`; `r-switch` (checkbox with `role="switch"`) |
+| Choice | `r-tabs` > `r-tab` with `aria-selected`; `r-chips` > `r-chip` buttons with `aria-pressed` |
 | Data | `r-table` inside `r-table-wrap`; `r-badge` + `--success` / `--warning` / `--danger` / `--info` / `--neutral` (+ `r-badge--dot`); `r-pill`; `r-stat` > `r-stat-value` + `r-stat-label` (`r-stat--alert`); `r-avatar` (`--lg`); `r-progress` > `span` with a width |
 | Art | `r-icon` (16px inline svg, `currentColor`); `r-icon-chip` + `--1` / `--2` / `--3` / `--primary` / `--sm`; `r-art` (the app's own mascot or illustration as inline svg using the palette variables) |
 | Empty | `r-empty` > (`r-empty-art` or `r-art`) + `r-h3` + `r-muted` |
@@ -124,7 +124,7 @@ variables and a few overrides.
 
 ## Per-style rules
 
-Read `styles/<id>.md` for each style's tokens. In the preview each style is a
+Read the style's file in `references/styles` for its tokens. In the preview each style is a
 `[data-style="<id>"]` block that sets the variables and the overrides below.
 
 | id | Name | Key preview rules |
@@ -199,5 +199,5 @@ mode, and show the one with the lowest ratio ÷ target:
 Open the page in a browser. The toolbar and frames must render, with no
 console errors. Switch through every style, light and dark, phone and desktop,
 and every screen. Press a button in the chunky frame: it should sink. Set a
-pick and read `JSON.stringify(window.__uiRefreshPick)`. A page of unstyled
+pick and read the `__uiRefreshPick` global as JSON. A page of unstyled
 text means the CSS is broken: fix it before showing the user.
