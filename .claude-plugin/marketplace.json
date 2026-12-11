@@ -9,7 +9,7 @@
       "name": "ui-refresh",
       "source": "./",
       "description": "Restyle an existing app's UI: preview your own screens in four styles, pick one, then apply it from tokens outwards.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
