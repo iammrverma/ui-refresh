@@ -1,7 +1,7 @@
 # The preview page
 
 Build one self-contained HTML file: inline CSS and JS, no network, no
-dependencies. Write it to a temporary folder outside the repo (the session
+libraries. Write it to a temporary folder outside the repo (the session
 scratchpad, or a `ui-refresh-preview` folder in the system temp folder),
 never into the repo.
 

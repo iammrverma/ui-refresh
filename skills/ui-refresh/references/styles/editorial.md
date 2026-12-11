@@ -22,7 +22,7 @@ that are mostly reading.
 | Button height | 44px, rectangular |
 
 Use only fonts the system already has, or one the repo already ships; don't
-add a font dependency without the user's yes.
+add a new font to the project without the user's yes.
 
 ## Colour roles
 

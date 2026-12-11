@@ -76,13 +76,16 @@ same keys, plus structural constants (`Radius`, `BorderWidth`, `Lip`).
 Hard lip without blur, on both platforms:
 
 ```ts
-export const lipShadow = (color: string, depth = Lip) =>
-  Platform.select({
-    ios: { shadowColor: color, shadowOffset: { width: 0, height: depth }, shadowOpacity: 1, shadowRadius: 0 },
-    // Android elevation always blurs; draw the lip as a bottom border instead.
-    android: { borderBottomWidth: BorderWidth + depth, borderBottomColor: color },
-    default: { boxShadow: '0 ' + depth + 'px 0 ' + color },
-  });
+export function lipShadow(color: string, depth = Lip) {
+  if (Platform.OS === 'ios') {
+    return { shadowColor: color, shadowOffset: { width: 0, height: depth }, shadowOpacity: 1, shadowRadius: 0 };
+  }
+  // Android elevation always blurs; draw the lip as a bottom border instead.
+  if (Platform.OS === 'android') {
+    return { borderBottomWidth: BorderWidth + depth, borderBottomColor: color };
+  }
+  return { boxShadow: '0 ' + depth + 'px 0 ' + color };
+}
 ```
 
 (Recent React Native versions support the `boxShadow` style prop on all

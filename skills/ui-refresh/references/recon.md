@@ -7,11 +7,11 @@ files the foundation will touch. Read excerpts; don't read every screen.
 
 A repo can hold several UIs (web, mobile, admin, docs site). List them from:
 
-- `package.json` files (root and workspaces): `react`, `next`, `vite`,
-  `react-native`, `expo`, `vue`, `svelte`, `@angular/core`.
-- Other stacks: `pubspec.yaml` (Flutter), `*.xcodeproj` / `Package.swift`
-  (SwiftUI), `build.gradle` with Compose, `Gemfile` with Rails views,
-  `templates/` with Django or Jinja.
+- JavaScript project manifests (root and workspaces) that list React, Next,
+  Vite, React Native, Expo, Vue, Svelte or Angular.
+- Other stacks: a Flutter project file, an Xcode project or Swift package
+  (SwiftUI), a Gradle build with Compose, Rails views, or `templates/` with
+  Django or Jinja.
 
 Ask which apps to include only if there is more than one and the request did
 not say.
@@ -20,11 +20,11 @@ not say.
 
 | Look for | Means |
 |----------|-------|
-| `tailwind.config.*`, or `@import "tailwindcss"` / `@theme` in CSS | Tailwind (v3 config file, v4 CSS-first) |
-| `components.json` with `"style"` | shadcn/ui: shared pieces in `components/ui/` |
-| `@radix-ui/*`, `@headlessui/*`, `react-aria` | Unstyled primitives, styled locally |
-| `@mui/*`, `@chakra-ui/*`, `antd`, `@mantine/*` | Theme object: restyle through the theme, not per component |
-| `styled-components`, `@emotion/*` | Theme provider + styled pieces |
+| A Tailwind config file, or Tailwind brought into CSS with a theme block | Tailwind (v3 config file, v4 CSS-first) |
+| A shadcn/ui config file with a style set | shadcn/ui: shared pieces in `components/ui/` |
+| Radix UI, Headless UI, React Aria | Unstyled primitives, styled locally |
+| MUI, Chakra UI, Ant Design, Mantine | Theme object: restyle through the theme, not per component |
+| styled-components, Emotion | Theme provider + styled pieces |
 | `*.module.css`, `*.scss` | CSS modules / Sass variables |
 | `StyleSheet.create`, `constants/theme.ts`, `nativewind`, `tamagui` | React Native styling |
 | `ThemeData`, `ColorScheme` | Flutter theme |
@@ -64,9 +64,9 @@ Then find:
 
 ## 3. Brand
 
-- Primary brand colour(s) from tokens, logo files, `manifest.json`,
-  `app.json` splash colours, favicon.
-- Logo files and where they are used (`img` tags, `require()` of PNGs).
+- Primary brand colour(s) from tokens, logo files, the web app manifest,
+  the mobile app's splash colours, favicon.
+- Logo files and where they are used (`img` tags, image imports).
 
 ## 4. Pick the preview screens
 
@@ -95,7 +95,7 @@ layout, labels, headings and button text.
 
 ## 5. Checks
 
-From `package.json` scripts and CI config: `test`, `typecheck`, `lint`,
+From the project's scripts and CI config: `test`, `typecheck`, `lint`,
 `build`, end-to-end specs. Now, run typecheck, lint and unit tests (write
 "none" for any the app doesn't have), and record the result. Build and
 end-to-end specs belong to the final check; run them now too only if they
@@ -108,7 +108,7 @@ restyle may change.
 
 Also note the project's own instructions for assistants and contributors
 that affect UI work, such as "read the framework docs first" or "no new
-dependencies".
+libraries".
 
 ## Recon summary shape
 
@@ -122,5 +122,5 @@ Shared tokens: web and mobile mirror the same palette (ask whether to restyle bo
 Brand: primary #1A5FD0, logo web/src/assets/logo.svg
 Preview screens: New customer (richest form), Orders (table + filters), Home (dashboard): the three screens staff use daily
 Checks: web test ✓ typecheck ✓ build ✓ · mobile typecheck ✓ lint ✗ (fails before we start: …)
-Constraints: tests query by role/label; project instructions say no new dependencies
+Constraints: tests query by role/label; project instructions say no new libraries
 ```
