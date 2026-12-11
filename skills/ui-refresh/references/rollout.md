@@ -25,13 +25,9 @@ own file list. Without one, do the groups one after another.
 
 1. Run every check recorded in recon (tests, typecheck, lint, build). Compare
    against the starting results: no new failures.
-2. Grep for leftovers in the app source folders:
-
-   ```bash
-   git grep -nE "<old brand hex>|<old shadow class>|bg-white|text-black" -- <app source dirs>
-   ```
-
-   Each remaining hit is either justified (print, a QR code) or fixed.
+2. Search the app source folders for leftovers: the old brand hex values,
+   the old shadow classes, `bg-white` and `text-black`. Each remaining hit
+   is either justified (print, a QR code) or fixed.
 3. Start the app and look at the main screens in light and dark, at 375px and
    desktop width for web, and in a simulator or device for mobile when one is
    available. Tab through one form to see focus. Turn on reduced motion once.

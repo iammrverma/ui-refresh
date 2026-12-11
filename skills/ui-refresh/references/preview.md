@@ -2,7 +2,8 @@
 
 Build one self-contained HTML file: inline CSS and JS, no network, no
 dependencies. Write it to a temporary folder outside the repo (the session
-scratchpad or `$TMPDIR/ui-refresh-preview/index.html`), never into the repo.
+scratchpad, or `ui-refresh-preview/index.html` in the system temp folder),
+never into the repo.
 
 Its job is to show the app's own 2–3 screens in each of the four styles side
 by side, so the user picks by looking. Build it fresh each run from this spec.

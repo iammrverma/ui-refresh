@@ -46,8 +46,9 @@ does not edit by hand, say so and stop.
 
 1. Read `references/preview.md`. Build the page it describes as one
    self-contained HTML file in a temporary folder outside the repo, for
-   example the session scratchpad or `$TMPDIR/ui-refresh-preview/`. Never write
-   the preview into the repo: it contains the user's screens and copy.
+   example the session scratchpad or a `ui-refresh-preview/` folder in the
+   system temp folder. Never write the preview into the repo: it contains the
+   user's screens and copy.
 2. Rebuild the 2–3 chosen screens from the real code: the same layout, the same
    labels, headings and button text, realistic data shaped like the app's data
    (no real names, emails or IDs from fixtures or databases). Use only the
@@ -126,7 +127,7 @@ light and dark, a list of what changed, and anything you could not verify.
   own copy of the style and drifts. Tokens and shared pieces come first.
 - **Changing labels, roles or test IDs while restyling.** Tests and users rely
   on them. Restyling changes classes and layout, never copy that is tested.
-- **Hard-coded colours left behind.** Grep for them at the end (rollout.md).
+- **Hard-coded colours left behind.** Search for them at the end (rollout.md).
 - **Chunky lips on dense rows.** Tables and grids keep their row height; only
   the container gets the treatment.
 - **Writing the preview into the repo.** It holds the user's screens; keep it

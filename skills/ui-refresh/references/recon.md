@@ -40,19 +40,14 @@ Then find:
 - **Hand styling:** count style written inside screens rather than in tokens
   or shared pieces. Exclude the token file(s) and the shared-components folder,
   or the count measures the wrong thing. Raw colours are only half of it; also
-  count arbitrary values and one-off structural classes:
+  count arbitrary values and one-off structural classes. Search the screen
+  files (`.tsx`, `.jsx`, `.vue`, `.svelte`) in the app's source folder for
+  this pattern and count the matching lines, leaving out the token file, the
+  shared-components folder (such as `components/ui/`) and test files:
 
-```bash
-# Run from the app folder. Adjust the two exclusions to the token file and shared folder.
-PAT='#[0-9a-fA-F]{3,8}\b|rgba?\(|bg-(white|black)|text-(white|black)|shadow-(sm|md|lg|xl|\[)|rounded-\[|border-[234]\b|\[(#|var\()'
-git grep -nE "$PAT" -- 'src/**/*.tsx' 'src/**/*.jsx' 'src/**/*.vue' 'src/**/*.svelte' \
-  ':!src/index.css' ':!src/components/ui/**' ':!**/__tests__/**' ':!**/*.test.*' | wc -l
-# Without git (quote the globs in zsh):
-grep -rnE "$PAT" src --include='*.tsx' --include='*.jsx' --exclude-dir=ui --exclude-dir=__tests__ \
-  --exclude='index.css' --exclude='*.test.*' | wc -l
-```
+  `#[0-9a-fA-F]{3,8}\b|rgba?\(|bg-(white|black)|text-(white|black)|shadow-(sm|md|lg|xl|\[)|rounded-\[|border-[234]\b|\[(#|var\()`
 
-  Also grep for the repo's own style utilities and custom colour names (for
+  Also search for the repo's own style utilities and custom colour names (for
   example `chunky`, `bg-brand-*`, accent token names) once you know them from
   the token file, with the same exclusions. Report the count and the number of
   files. In an app that already has a custom look, many hits are that look
@@ -105,8 +100,8 @@ From `package.json` scripts and CI config: `test`, `typecheck`, `lint`,
 "none" for any the app doesn't have), and record the result. Build and
 end-to-end specs belong to the final check; run them now too only if they
 take under about two minutes. Never run, at recon or later, a check that
-resets or writes to a database, starts external services or needs
-credentials, unless the user says to; list it as skipped and why. Output that
+resets or writes to a database, starts external services or needs a
+login, unless the user says to; list it as skipped and why. Output that
 git ignores (`dist/`, caches) does not count as changing the repo. Note
 tests that query by text, role, class name or test ID: they constrain what the
 restyle may change.
