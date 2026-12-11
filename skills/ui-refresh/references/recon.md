@@ -7,11 +7,11 @@ files the foundation will touch. Read excerpts; don't read every screen.
 
 A repo can hold several UIs (web, mobile, admin, docs site). List them from:
 
-- JavaScript project manifests (root and workspaces) that list React, Next,
-  Vite, React Native, Expo, Vue, Svelte or Angular.
-- Other stacks: a Flutter project file, an Xcode project or Swift package
-  (SwiftUI), a Gradle build with Compose, Rails views, or `templates/` with
-  Django or Jinja.
+- JavaScript project files (at the root and in each sub-project) that name
+  React, Next, Vite, React Native, Expo, Vue, Svelte or Angular.
+- Other stacks: a Flutter project file, an Xcode project (SwiftUI), an
+  Android project with Compose, Rails views, or `templates/` with Django or
+  Jinja.
 
 Ask which apps to include only if there is more than one and the request did
 not say.
@@ -58,15 +58,15 @@ Then find:
   today (chunky tactile, soft calm, flat sharp, editorial, or "none / default
   library look"). This decides how the preview is labelled.
 - **Shared tokens across apps:** note when two apps (say web and mobile)
-  mirror the same palette or a shared package holds the tokens. Restyling one
+  mirror the same palette or a shared folder holds the tokens. Restyling one
   of them alone splits the brand. If the user has not said which apps are in
   scope, ask; if they have, keep their scope and flag the split in the summary.
 
 ## 3. Brand
 
-- Primary brand colour(s) from tokens, logo files, the web app manifest,
-  the mobile app's splash colours, favicon.
-- Logo files and where they are used (`img` tags, image imports).
+- Primary brand colour(s) from tokens, logo files, the web app's theme
+  colour, the mobile app's splash colours, favicon.
+- Logo files and where they are used (`img` tags, images referenced in code).
 
 ## 4. Pick the preview screens
 
@@ -95,14 +95,14 @@ layout, labels, headings and button text.
 
 ## 5. Checks
 
-From the project's scripts and CI config: `test`, `typecheck`, `lint`,
+From the project's scripts and continuous integration config: `test`, `typecheck`, `lint`,
 `build`, end-to-end specs. Now, run typecheck, lint and unit tests (write
 "none" for any the app doesn't have), and record the result. Build and
 end-to-end specs belong to the final check; run them now too only if they
 take under about two minutes. Never run, at recon or later, a check that
 resets or writes to a database, starts external services or needs an
-account, unless the user says to; list it as skipped and why. Output that
-git ignores (`dist/`, caches) does not count as changing the repo. Note
+account, unless the user says to; list it as skipped and why. Build output
+and other files git ignores do not count as changing the repo. Note
 tests that query by text, role, class name or test ID: they constrain what the
 restyle may change.
 
